@@ -21,3 +21,13 @@ cd financial-statement-reconciliation
 ```
 
 Open `reconciliation.code-workspace` in VS Code. Each component has test and quality tasks and can also be opened independently. Setup reuses existing component branches and commits. If a step fails, resolve the reported error and rerun the command. Development setup requires neither private statements nor Google Sheets credentials.
+
+## Development checks
+
+Python 3.15 is selected by `.python-version` and used by CI. Run the workspace
+tests with `python3.15 -m unittest discover -s tests -v`.
+
+Install [pre-commit](https://pre-commit.com/) as a development tool, then run
+`pre-commit install` once in this repository. Run all hooks on demand with
+`pre-commit run --all-files`. The hooks lint and format the tests with Ruff and
+check the setup script's Bash syntax.
