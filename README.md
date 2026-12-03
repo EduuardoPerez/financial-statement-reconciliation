@@ -9,3 +9,15 @@ This workspace brings together the independent repositories that turn bank state
 | [Planned orchestrator](https://github.com/EduuardoPerez/financial-statement-sheets-sync/issues/5) | Will coordinate execution and resumption after the synchronizer's command and result interface is defined. |
 
 Track shared work in the [reconciliation Project](https://github.com/users/EduuardoPerez/projects/1). Keep private evidence under the ignored `.local-notes/` directory.
+
+## Quick start
+
+Install Git and [uv](https://docs.astral.sh/uv/), then run:
+
+```sh
+git clone https://github.com/EduuardoPerez/financial-statement-reconciliation.git
+cd financial-statement-reconciliation
+./scripts/setup-dev.sh
+```
+
+Open `reconciliation.code-workspace` in VS Code. Each component has test and quality tasks and can also be opened independently. Setup reuses existing component branches and commits. If a step fails, resolve the reported error and rerun the command. Development setup requires neither private statements nor Google Sheets credentials.

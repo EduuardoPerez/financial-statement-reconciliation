@@ -1,3 +1,4 @@
+import json
 import subprocess
 import tomllib
 import unittest
@@ -22,3 +23,27 @@ class WorkspaceTests(unittest.TestCase):
                           "financial-statement-sheets-sync", "financial-statement-orchestrator"):
             with self.subTest(directory=directory):
                 subprocess.run(["git", "check-ignore", "-q", directory + "/example"], cwd=ROOT, check=True)
+
+    def test_editor_roots_and_task_directories(self):
+        workspace = json.loads((ROOT / "reconciliation.code-workspace").read_text())
+        roots = {folder["name"]: folder["path"] for folder in workspace["folders"]}
+        self.assertEqual(roots, {"Reconciliation": ".", "Processor": "financial-statement-processor",
+                                 "Sheets sync": "financial-statement-sheets-sync"})
+        tasks = workspace["tasks"]["tasks"]
+        expected = {f"{component}: {action}" for component in ("Processor", "Sheets sync")
+                    for action in ("tests", "quality")}
+        self.assertEqual({task["label"] for task in tasks}, expected)
+        for task in tasks:
+            component = task["label"].split(":")[0]
+            self.assertEqual(task["options"]["cwd"], "${workspaceFolder:" + component + "}")
+
+    def test_repository_skill_is_discoverable(self):
+        skill = Path(".agents/skills/reconciliation-dev-setup/SKILL.md")
+        self.assertIn(skill.as_posix(), (ROOT / "AGENTS.md").read_text())
+        start, metadata, body = (ROOT / skill).read_text().split("---", 2)
+        self.assertFalse(start)
+        fields = dict(line.split(": ", 1) for line in metadata.strip().splitlines())
+        self.assertEqual(fields["name"], skill.parent.name)
+        self.assertTrue(fields["description"].strip())
+        self.assertIn("./scripts/setup-dev.sh", body)
+        self.assertIn("configuration-assistant/SKILL.md", body)

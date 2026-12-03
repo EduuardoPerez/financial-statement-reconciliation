@@ -1,0 +1,78 @@
+{
+  "folders": [
+    {
+      "name": "Reconciliation",
+      "path": "."
+    },
+    {
+      "name": "Processor",
+      "path": "financial-statement-processor"
+    },
+    {
+      "name": "Sheets sync",
+      "path": "financial-statement-sheets-sync"
+    }
+  ],
+  "settings": {
+    "search.useIgnoreFiles": false,
+    "search.exclude": {
+      "**/.git": true,
+      "**/.venv": true,
+      "**/__pycache__": true,
+      "**/.pytest_cache": true,
+      "**/.mypy_cache": true,
+      "**/.ruff_cache": true
+    }
+  },
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "Processor: tests",
+        "type": "process",
+        "command": "uv",
+        "args": [
+          "run",
+          "pytest",
+          "-q"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder:Processor}"
+        },
+        "problemMatcher": []
+      },
+      {
+        "label": "Processor: quality",
+        "type": "shell",
+        "command": "uv run ruff check src tests --ignore=E501 && uv run ruff format --check src tests && uv run mypy src/",
+        "options": {
+          "cwd": "${workspaceFolder:Processor}"
+        },
+        "problemMatcher": []
+      },
+      {
+        "label": "Sheets sync: tests",
+        "type": "process",
+        "command": "uv",
+        "args": [
+          "run",
+          "pytest",
+          "-q"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder:Sheets sync}"
+        },
+        "problemMatcher": []
+      },
+      {
+        "label": "Sheets sync: quality",
+        "type": "shell",
+        "command": "uv run ruff check src tests && uv run ruff format --check src tests && uv run mypy src",
+        "options": {
+          "cwd": "${workspaceFolder:Sheets sync}"
+        },
+        "problemMatcher": []
+      }
+    ]
+  }
+}
