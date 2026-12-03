@@ -7,7 +7,6 @@ from pathlib import Path
 
 from test_workspace import ROOT
 
-
 COMPONENTS = ("financial-statement-processor", "financial-statement-sheets-sync")
 OWNER = "EduuardoPerez"
 
@@ -22,12 +21,19 @@ class SetupTests(unittest.TestCase):
         self.script.parent.mkdir(parents=True)
         shutil.copy2(ROOT / "scripts/setup-dev.sh", self.script)
         self.log = self.base / "sync.log"
-        self.env = dict(os.environ, GIT_CONFIG_GLOBAL=str(self.base / "gitconfig"),
-                        GIT_CONFIG_NOSYSTEM="1", GIT_ALLOW_PROTOCOL="file",
-                        GIT_TERMINAL_PROMPT="0", SYNC_LOG=str(self.log))
+        self.env = dict(
+            os.environ,
+            GIT_CONFIG_GLOBAL=str(self.base / "gitconfig"),
+            GIT_CONFIG_NOSYSTEM="1",
+            GIT_ALLOW_PROTOCOL="file",
+            GIT_TERMINAL_PROMPT="0",
+            SYNC_LOG=str(self.log),
+        )
         uv = self.base / "uv"
-        uv.write_text('#!/bin/sh\n[ "$*" = "sync --locked --all-groups" ] || exit 2\n'
-                      'basename "$PWD" >> "$SYNC_LOG"\n[ "${FAIL_IN:-}" != "${PWD##*/}" ]\n')
+        uv.write_text(
+            '#!/bin/sh\n[ "$*" = "sync --locked --all-groups" ] || exit 2\n'
+            'basename "$PWD" >> "$SYNC_LOG"\n[ "${FAIL_IN:-}" != "${PWD##*/}" ]\n'
+        )
         uv.chmod(0o755)
         self.env["PATH"] = str(self.base) + os.pathsep + self.env["PATH"]
         for name in COMPONENTS:
@@ -35,26 +41,59 @@ class SetupTests(unittest.TestCase):
             self.git(self.base, "init", "-b", "main", str(source))
             (source / "tracked").write_text("original\n")
             self.git(source, "add", "tracked")
-            self.git(source, "-c", "user.name=Fixture", "-c", "user.email=fixture@example.org",
-                     "-c", "commit.gpgsign=false", "commit", "-m", "fixture")
-            self.git(self.base, "config", "--global", f"url.{source.as_uri()}.insteadOf",
-                     f"https://github.com/{OWNER}/{name}.git")
+            self.git(
+                source,
+                "-c",
+                "user.name=Fixture",
+                "-c",
+                "user.email=fixture@example.org",
+                "-c",
+                "commit.gpgsign=false",
+                "commit",
+                "-m",
+                "fixture",
+            )
+            self.git(
+                self.base,
+                "config",
+                "--global",
+                f"url.{source.as_uri()}.insteadOf",
+                f"https://github.com/{OWNER}/{name}.git",
+            )
 
     def git(self, cwd, *args):
-        return subprocess.run(["git", *args], cwd=cwd, env=self.env, capture_output=True,
-                              text=True, check=True).stdout.strip()
+        return subprocess.run(
+            ["git", *args],
+            cwd=cwd,
+            env=self.env,
+            capture_output=True,
+            text=True,
+            check=True,
+        ).stdout.strip()
 
     def setup_command(self, **env):
-        return subprocess.run([str(self.script)], cwd=self.base, capture_output=True,
-                              text=True, env={**self.env, **env})
+        return subprocess.run(
+            [str(self.script)],
+            cwd=self.base,
+            capture_output=True,
+            text=True,
+            env={**self.env, **env},
+        )
 
     def test_install_and_repeat_with_local_work(self):
         result = self.setup_command()
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertIn(str(self.workspace / "reconciliation.code-workspace"), result.stdout)
+        self.assertIn(
+            str(self.workspace / "reconciliation.code-workspace"), result.stdout
+        )
         component = self.workspace / COMPONENTS[0]
         self.git(component, "switch", "-c", "local")
-        self.git(component, "config", "remote.origin.url", f"git@github.com:{OWNER}/{component.name}.git")
+        self.git(
+            component,
+            "config",
+            "remote.origin.url",
+            f"git@github.com:{OWNER}/{component.name}.git",
+        )
         (component / "tracked").write_text("edited")
         (component / "private").write_text("local")
         head = self.git(component, "rev-parse", "HEAD")
@@ -76,9 +115,20 @@ class SetupTests(unittest.TestCase):
         for case in ("nested", "wrong origin"):
             with self.subTest(case=case):
                 if case == "wrong origin":
-                    self.git(self.base, "clone", str(self.base / name), str(self.base / "foreign"))
+                    self.git(
+                        self.base,
+                        "clone",
+                        str(self.base / name),
+                        str(self.base / "foreign"),
+                    )
                     shutil.move(self.base / "foreign/.git", target / ".git")
-                    self.git(target, "remote", "set-url", "origin", f"https://github.com/other/{name}.git")
+                    self.git(
+                        target,
+                        "remote",
+                        "set-url",
+                        "origin",
+                        f"https://github.com/other/{name}.git",
+                    )
                 result = self.setup_command()
                 self.assertNotEqual(result.returncode, 0)
                 self.assertIn(name, result.stderr)

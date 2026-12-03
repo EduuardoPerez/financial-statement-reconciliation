@@ -1,0 +1,17 @@
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.6
+    hooks:
+      - id: ruff
+        args: [--fix, "--select=E,W,F,I,N,UP", --ignore=E501]
+        files: ^tests/.*\.py$
+      - id: ruff-format
+        files: ^tests/.*\.py$
+
+  - repo: local
+    hooks:
+      - id: bash-n
+        name: Bash syntax check
+        entry: bash -n
+        language: system
+        files: ^scripts/.*\.sh$
