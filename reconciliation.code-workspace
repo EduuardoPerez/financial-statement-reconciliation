@@ -11,6 +11,10 @@
     {
       "name": "Sheets sync",
       "path": "financial-statement-sheets-sync"
+    },
+    {
+      "name": "Orchestrator",
+      "path": "financial-statement-orchestrator"
     }
   ],
   "settings": {
@@ -71,6 +75,21 @@
         "options": {
           "cwd": "${workspaceFolder:Sheets sync}"
         },
+        "problemMatcher": []
+      },
+      {
+        "label": "Orchestrator: tests",
+        "type": "process",
+        "command": "uv",
+        "args": ["run", "pytest", "-q"],
+        "options": {"cwd": "${workspaceFolder:Orchestrator}"},
+        "problemMatcher": []
+      },
+      {
+        "label": "Orchestrator: quality",
+        "type": "shell",
+        "command": "uv run ruff check src tests && uv run ruff format --check src tests && uv run mypy src",
+        "options": {"cwd": "${workspaceFolder:Orchestrator}"},
         "problemMatcher": []
       }
     ]

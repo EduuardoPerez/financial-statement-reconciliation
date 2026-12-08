@@ -3,8 +3,8 @@ set -eu
 
 root=$(cd -P -- "$(dirname -- "$0")/.." && pwd -P)
 owner=EduuardoPerez
-components=(financial-statement-processor financial-statement-sheets-sync)
-results=('not started' 'not started')
+components=(financial-statement-processor financial-statement-sheets-sync financial-statement-orchestrator)
+results=('not started' 'not started' 'not started')
 
 summary() {
     for i in "${!components[@]}"; do
