@@ -48,12 +48,13 @@ class WorkspaceTests(unittest.TestCase):
                 "Reconciliation": ".",
                 "Processor": "financial-statement-processor",
                 "Sheets sync": "financial-statement-sheets-sync",
+                "Orchestrator": "financial-statement-orchestrator",
             },
         )
         tasks = workspace["tasks"]["tasks"]
         expected = {
             f"{component}: {action}"
-            for component in ("Processor", "Sheets sync")
+            for component in ("Processor", "Sheets sync", "Orchestrator")
             for action in ("tests", "quality")
         }
         self.assertEqual({task["label"] for task in tasks}, expected)

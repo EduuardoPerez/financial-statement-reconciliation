@@ -7,7 +7,11 @@ from pathlib import Path
 
 from test_workspace import ROOT
 
-COMPONENTS = ("financial-statement-processor", "financial-statement-sheets-sync")
+COMPONENTS = (
+    "financial-statement-processor",
+    "financial-statement-sheets-sync",
+    "financial-statement-orchestrator",
+)
 OWNER = "EduuardoPerez"
 
 
@@ -136,9 +140,9 @@ class SetupTests(unittest.TestCase):
                 self.assertFalse(self.log.exists())
 
     def test_resume_after_partial_sync(self):
-        result = self.setup_command(FAIL_IN=COMPONENTS[1])
+        result = self.setup_command(FAIL_IN=COMPONENTS[2])
         self.assertNotEqual(result.returncode, 0)
-        self.assertIn(COMPONENTS[1], result.stderr)
+        self.assertIn(COMPONENTS[2], result.stderr)
         first = self.workspace / COMPONENTS[0]
         (first / "private").write_text("preserve")
         result = self.setup_command()
