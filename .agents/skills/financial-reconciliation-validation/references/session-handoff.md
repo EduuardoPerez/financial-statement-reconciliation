@@ -1,0 +1,1 @@
+After each verified batch retain receipts and snapshots. Update state.json relative paths and SHA-256 hashes only after verification. Refresh period evidence, pending work and session summary. Run verification from a fresh shell. Publish sanitized findings only.

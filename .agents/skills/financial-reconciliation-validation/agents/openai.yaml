@@ -1,0 +1,4 @@
+interface:
+  display_name: "Financial Reconciliation Validation"
+  short_description: "Resume a private run and verify statement totals"
+  default_prompt: "Use $financial-reconciliation-validation to resume the latest reconciliation and explain the next discrepancy."
