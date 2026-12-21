@@ -1,0 +1,1 @@
+Check authorized destination, live cells, formulas and controls. Stop on drift. Back up before writing. Use verified preview and exact approvals. Read back each allocation and subtotal. Never replay uncertain writes without readback. Record connector interventions separately.
