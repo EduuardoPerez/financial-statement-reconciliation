@@ -12,10 +12,12 @@ evidence before editing. Use scripts/inspect_state.py for compact counts and
 scripts/compare_totals.py for local ARS discrepancies.
 
 1. [Select work](references/workflow.md)
-2. [Verify evidence](references/evidence.md)
+2. [Verify source files and Gmail receipts](references/evidence.md)
 3. [Review exceptions](references/reconciliation.md)
 4. [Verify Sheets](references/sheets-validation.md)
 5. [Prepare handoff](references/session-handoff.md)
 
 Keep financial details private. Never infer production permission from a test.
-Ask only about unresolved exceptions, one at a time.
+Before asking about an unclear purchase, follow the Gmail receipt check in
+[evidence.md](references/evidence.md) whenever authorized access is available.
+Ask only about remaining exceptions, one at a time.
