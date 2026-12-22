@@ -8,6 +8,8 @@ This workspace brings together the independent repositories that turn bank state
 | [Sheets synchronizer](https://github.com/EduuardoPerez/financial-statement-sheets-sync) | Reconciles observations and prepares reviewed rows. It documents the [reconciliation result](https://github.com/EduuardoPerez/financial-statement-sheets-sync/blob/main/docs/RECONCILIATION_RESULT_V1.md) and [historical preview](https://github.com/EduuardoPerez/financial-statement-sheets-sync/blob/main/docs/HISTORICAL_PREVIEW_V1.md). |
 | [Orchestrator](https://github.com/EduuardoPerez/financial-statement-orchestrator) | Coordinates local runs, checkpoints, and resumption. The synchronizer documents its current [orchestrator boundary](https://github.com/EduuardoPerez/financial-statement-sheets-sync/blob/main/docs/ORCHESTRATOR_BOUNDARY_V1.md). See the [run contract](https://github.com/EduuardoPerez/financial-statement-orchestrator/blob/main/docs/RUN_V1.md) for review and approval boundaries. |
 
+The [product acceptance matrix v1](docs/ACCEPTANCE_V1.md) defines independent source coverage, reconciliation, persistence, recovery and controlled replay checks across components.
+
 Track shared work in the [reconciliation Project](https://github.com/users/EduuardoPerez/projects/1). Keep private evidence under the ignored `.local-notes/` directory.
 
 ## Quick start
