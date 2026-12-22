@@ -10,6 +10,8 @@ This workspace brings together the independent repositories that turn bank state
 
 The [product acceptance matrix v1](docs/ACCEPTANCE_V1.md) defines independent source coverage, reconciliation, persistence, recovery and controlled replay checks across components.
 
+The [local persistence contract v1](docs/PERSISTENCE_V1.md) specifies data ownership, versioned stores, decision provenance, and reversible migration acceptance.
+
 Track shared work in the [reconciliation Project](https://github.com/users/EduuardoPerez/projects/1). Keep private evidence under the ignored `.local-notes/` directory.
 
 ## Quick start

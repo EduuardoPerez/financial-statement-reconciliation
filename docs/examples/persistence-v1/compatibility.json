@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "evidence_type": "synthetic",
+  "source": {
+    "old": {"file_id": "file-synthetic-v1", "observation_id": "obs-synthetic-v1", "amount": "12.3400", "currency": "ARS", "dates": {"purchase": "2025-01-12", "posted": "2025-01-13", "statement_close": "2025-01-31"}},
+    "revised": {"file_id": "file-synthetic-v2", "observation_id": "obs-synthetic-v2", "amount": "12.3450", "currency": "ARS", "dates": {"purchase": "2025-01-12", "posted": "2025-01-13", "statement_close": "2025-01-31"}}
+  },
+  "decisions": [
+    {"decision_id": "decision-1", "revision_id": "revision-1", "previous_revision_id": null, "status": "superseded", "scope": {"kind": "one_off", "observation_id": "obs-synthetic-v1"}, "policy_version": "synthetic-policy-v1", "effective_from": "2025-01-12", "effective_until": null, "decided_at": "2025-02-01T10:00:00Z", "actor": "synthetic-owner", "evidence_ids": ["obs-synthetic-v1"], "category": "Sample A"},
+    {"decision_id": "decision-1", "revision_id": "revision-2", "previous_revision_id": "revision-1", "status": "confirmed", "scope": {"kind": "one_off", "observation_id": "obs-synthetic-v1"}, "policy_version": "synthetic-policy-v1", "effective_from": "2025-01-12", "effective_until": null, "decided_at": "2025-02-02T10:00:00Z", "actor": "synthetic-owner", "evidence_ids": ["obs-synthetic-v1"], "category": "Sample B"},
+    {"decision_id": "legacy-1", "revision_id": "legacy-revision-1", "previous_revision_id": null, "status": "unresolved", "scope": {"kind": "unknown", "observation_id": null}, "policy_version": null, "effective_from": null, "effective_until": null, "decided_at": null, "actor": null, "evidence_ids": [], "category": "Sample legacy"}
+  ],
+  "destination": {
+    "opaque_id": "synthetic-sheet",
+    "old_snapshot": {"revision": "r1", "rows": [], "controls": []},
+    "fresh_snapshot": {"revision": "r2", "rows": [{"row": 3, "amount": "-12.34", "type": "numberValue", "category": "Sample B"}], "controls": [{"row": 3, "import_key": "synthetic-key", "allocation": "-12.34"}]},
+    "prior_assisted_intent": {"import_key": "synthetic-key", "row": 3, "amount": "-12.34", "type": "numberValue", "category": "Sample B"}
+  }
+}
