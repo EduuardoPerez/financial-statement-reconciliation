@@ -31,6 +31,7 @@ class WorkspaceTests(unittest.TestCase):
             "financial-statement-processor",
             "financial-statement-sheets-sync",
             "financial-statement-orchestrator",
+            "financial-statement-gmail",
         ):
             with self.subTest(directory=directory):
                 subprocess.run(
@@ -49,12 +50,13 @@ class WorkspaceTests(unittest.TestCase):
                 "Processor": "financial-statement-processor",
                 "Sheets sync": "financial-statement-sheets-sync",
                 "Orchestrator": "financial-statement-orchestrator",
+                "Gmail": "financial-statement-gmail",
             },
         )
         tasks = workspace["tasks"]["tasks"]
         expected = {
             f"{component}: {action}"
-            for component in ("Processor", "Sheets sync", "Orchestrator")
+            for component in ("Processor", "Sheets sync", "Orchestrator", "Gmail")
             for action in ("tests", "quality")
         }
         self.assertEqual({task["label"] for task in tasks}, expected)

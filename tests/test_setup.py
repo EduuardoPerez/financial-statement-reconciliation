@@ -11,6 +11,7 @@ COMPONENTS = (
     "financial-statement-processor",
     "financial-statement-sheets-sync",
     "financial-statement-orchestrator",
+    "financial-statement-gmail",
 )
 OWNER = "EduuardoPerez"
 
@@ -35,7 +36,7 @@ class SetupTests(unittest.TestCase):
         )
         uv = self.base / "uv"
         uv.write_text(
-            '#!/bin/sh\n[ "$*" = "sync --locked --all-groups" ] || exit 2\n'
+            '#!/bin/sh\n[ "$*" = "sync --locked --all-groups" ] || [ "$*" = "sync --locked --all-groups --no-editable" ] || exit 2\n'
             'basename "$PWD" >> "$SYNC_LOG"\n[ "${FAIL_IN:-}" != "${PWD##*/}" ]\n'
         )
         uv.chmod(0o755)
@@ -140,9 +141,9 @@ class SetupTests(unittest.TestCase):
                 self.assertFalse(self.log.exists())
 
     def test_resume_after_partial_sync(self):
-        result = self.setup_command(FAIL_IN=COMPONENTS[2])
+        result = self.setup_command(FAIL_IN=COMPONENTS[-1])
         self.assertNotEqual(result.returncode, 0)
-        self.assertIn(COMPONENTS[2], result.stderr)
+        self.assertIn(COMPONENTS[-1], result.stderr)
         first = self.workspace / COMPONENTS[0]
         (first / "private").write_text("preserve")
         result = self.setup_command()

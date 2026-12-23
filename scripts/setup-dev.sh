@@ -3,8 +3,8 @@ set -eu
 
 root=$(cd -P -- "$(dirname -- "$0")/.." && pwd -P)
 owner=EduuardoPerez
-components=(financial-statement-processor financial-statement-sheets-sync financial-statement-orchestrator)
-results=('not started' 'not started' 'not started')
+components=(financial-statement-processor financial-statement-sheets-sync financial-statement-orchestrator financial-statement-gmail)
+results=('not started' 'not started' 'not started' 'not started')
 
 summary() {
     for i in "${!components[@]}"; do
@@ -54,7 +54,11 @@ for i in "${!components[@]}"; do
         git clone "https://github.com/$owner/$name.git" "$path"
     fi
     results[$i]='dependency sync failed'
-    if ! (cd -- "$path" && uv sync --locked --all-groups); then
+    sync_args=(--locked --all-groups)
+    if [[ "$name" == financial-statement-gmail ]]; then
+        sync_args+=(--no-editable)
+    fi
+    if ! (cd -- "$path" && uv sync "${sync_args[@]}"); then
         printf 'Dependency sync failed for %s. Resolve the uv error and rerun setup.\n' "$name" >&2
         exit 1
     fi

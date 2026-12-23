@@ -7,6 +7,7 @@ This workspace brings together the independent repositories that turn bank state
 | [Processor](https://github.com/EduuardoPerez/financial-statement-processor) | Extracts statement movements. Its [package contract](https://github.com/EduuardoPerez/financial-statement-processor/blob/main/docs/RECONCILIATION_DATA_CONTRACT_V1.md), [rules](https://github.com/EduuardoPerez/financial-statement-processor/blob/main/docs/RECONCILIATION_RULES_V1.md) and [review contract](https://github.com/EduuardoPerez/financial-statement-processor/blob/main/docs/RECONCILIATION_REVIEW_V1.md) describe the inputs available to consumers. |
 | [Sheets synchronizer](https://github.com/EduuardoPerez/financial-statement-sheets-sync) | Reconciles observations and prepares reviewed rows. It documents the [reconciliation result](https://github.com/EduuardoPerez/financial-statement-sheets-sync/blob/main/docs/RECONCILIATION_RESULT_V1.md) and [historical preview](https://github.com/EduuardoPerez/financial-statement-sheets-sync/blob/main/docs/HISTORICAL_PREVIEW_V1.md). |
 | [Orchestrator](https://github.com/EduuardoPerez/financial-statement-orchestrator) | Coordinates local runs, checkpoints, and resumption. The synchronizer documents its current [orchestrator boundary](https://github.com/EduuardoPerez/financial-statement-sheets-sync/blob/main/docs/ORCHESTRATOR_BOUNDARY_V1.md). See the [run contract](https://github.com/EduuardoPerez/financial-statement-orchestrator/blob/main/docs/RUN_V1.md) for review and approval boundaries. |
+| [Gmail](https://github.com/EduuardoPerez/financial-statement-gmail) | Optional read-only receipt evidence; supports offline synthetic tests without mailbox credentials. |
 
 The [product acceptance matrix v1](docs/ACCEPTANCE_V1.md) defines independent source coverage, reconciliation, persistence, recovery and controlled replay checks across components.
 
@@ -24,7 +25,7 @@ cd financial-statement-reconciliation
 ./scripts/setup-dev.sh
 ```
 
-Open `reconciliation.code-workspace` in VS Code. All three components have test and quality tasks and can also be opened independently. Setup reuses existing component branches and commits. If a step fails, resolve the reported error and rerun the command. Development setup requires neither private statements nor Google Sheets credentials.
+Open `reconciliation.code-workspace` in VS Code. All four components have test and quality tasks and can also be opened independently. Setup reuses existing component branches and commits. If a step fails, resolve the reported error and rerun the command. Development setup requires neither private statements nor Google Sheets credentials.
 
 ## Development checks
 

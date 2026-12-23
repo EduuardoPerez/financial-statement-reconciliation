@@ -15,6 +15,10 @@
     {
       "name": "Orchestrator",
       "path": "financial-statement-orchestrator"
+    },
+    {
+      "name": "Gmail",
+      "path": "financial-statement-gmail"
     }
   ],
   "settings": {
@@ -81,15 +85,48 @@
         "label": "Orchestrator: tests",
         "type": "process",
         "command": "uv",
-        "args": ["run", "pytest", "-q"],
-        "options": {"cwd": "${workspaceFolder:Orchestrator}"},
+        "args": [
+          "run",
+          "pytest",
+          "-q"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder:Orchestrator}"
+        },
         "problemMatcher": []
       },
       {
         "label": "Orchestrator: quality",
         "type": "shell",
         "command": "uv run ruff check src tests && uv run ruff format --check src tests && uv run mypy src",
-        "options": {"cwd": "${workspaceFolder:Orchestrator}"},
+        "options": {
+          "cwd": "${workspaceFolder:Orchestrator}"
+        },
+        "problemMatcher": []
+      },
+      {
+        "label": "Gmail: tests",
+        "type": "process",
+        "command": "uv",
+        "args": [
+          "run",
+          "--locked",
+          "--no-sync",
+          "pytest",
+          "-q"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder:Gmail}"
+        },
+        "problemMatcher": []
+      },
+      {
+        "label": "Gmail: quality",
+        "type": "shell",
+        "command": "uv run --locked --no-sync ruff check src tests && uv run --locked --no-sync ruff format --check src tests && uv run --locked --no-sync mypy src",
+        "options": {
+          "cwd": "${workspaceFolder:Gmail}"
+        },
         "problemMatcher": []
       }
     ]
