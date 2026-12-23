@@ -43,10 +43,13 @@ from the parent checkout. The following read-only checks require an existing
 private handoff. They never access live sheets.
 
 ```sh
+python3 .agents/skills/financial-reconciliation-validation/scripts/generate_handoff.py
 python3 .agents/skills/financial-reconciliation-validation/scripts/verify_handoff.py
 python3 .agents/skills/financial-reconciliation-validation/scripts/inspect_state.py
 python3 .agents/skills/financial-reconciliation-validation/scripts/compare_totals.py
 ```
+
+The generated private handoff is a reproducible, hash-verified current projection under `.local-notes/financial-reconciliation/handoff-generated/`. It consumes recorded board order and validated orchestration status, identifies unresolved assisted effects, and distinguishes offline integrity from live freshness. See the skill's [handoff reference](.agents/skills/financial-reconciliation-validation/references/session-handoff.md).
 
 The private state.json maps each file role (snapshot, relations, free, movements)
 to a relative path and sha256. It also records the active card, source system,

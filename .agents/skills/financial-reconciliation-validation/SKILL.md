@@ -5,11 +5,13 @@ description: Resume financial statement reconciliation, investigate discrepancie
 
 # Reconciliation validation
 
-From the parent repository read SESSION_HANDOFF.md in the ignored
-.local-notes/financial-reconciliation directory. Run scripts/verify_handoff.py
-from this skill with Python. If missing or stale, reconstruct from private
-evidence before editing. Use scripts/inspect_state.py for compact counts and
-scripts/compare_totals.py for local ARS discrepancies.
+From the parent repository run scripts/verify_handoff.py with Python. Read the
+current generated handoff under `.local-notes/financial-reconciliation/handoff-generated/`
+using its `current.json` pointer. When missing or stale, use scripts/generate_handoff.py
+with the verified local state and history. Consult SESSION_HANDOFF.md as the private
+historical/fallback entry point. Use scripts/inspect_state.py and scripts/compare_totals.py
+for compatible compact counts and local ARS discrepancies. Verify the live Project
+before selecting a card and read the authorized destination before writing.
 
 1. [Select work](references/workflow.md)
 2. [Verify source files and Gmail receipts](references/evidence.md)
